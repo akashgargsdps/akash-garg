@@ -15,7 +15,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const data = await getPortfolioData();
+  const data = await getPortfolioData({ strong: true });
   return NextResponse.json({
     ...data,
     storageMode: getStorageMode(),

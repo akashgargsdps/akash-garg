@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { cache } from "react";
 import { getStore } from "@netlify/blobs";
 import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { projects as defaultProjects, type ProjectItem } from "@/data/projects";
@@ -17,6 +18,11 @@ const LOCAL_DATA_DIR = path.join(process.cwd(), ".cms-data");
 const LOCAL_CONTENT_FILE = path.join(LOCAL_DATA_DIR, "portfolio.json");
 const LOCAL_MEDIA_DIR = path.join(LOCAL_DATA_DIR, "media");
 const CONTENT_KEY = "portfolio-content-v1";
+const READ_TIMEOUT_MS = 2800;
+const MEMORY_CACHE_TTL_MS = 10_000;
+
+let memoryCache: { data: PortfolioCmsData; expiresAt: number } | null = null;
+let loggedEnvDiagnostic = false;
 
 function getStoreNames() {
   const isProd = process.env.CONTEXT === "production";
@@ -26,16 +32,51 @@ function getStoreNames() {
   };
 }
 
+function hasBlobsRuntimeContext(): boolean {
+  const globalCtx = (globalThis as Record<string, unknown>).netlifyBlobsContext;
+  return Boolean(globalCtx || process.env.NETLIFY_BLOBS_CONTEXT);
+}
+
 function shouldUseNetlifyBlobs(): boolean {
-  return Boolean(
-    process.env.NETLIFY === "true" ||
-      process.env.NETLIFY_BLOBS_CONTEXT ||
-      process.env.SITE_ID
-  );
+  if (hasBlobsRuntimeContext()) return true;
+  return Boolean(process.env.NETLIFY === "true" || process.env.SITE_ID);
 }
 
 export function getStorageMode(): CmsStorageMode {
   return shouldUseNetlifyBlobs() ? "netlify-blobs" : "local-fs";
+}
+
+function createTimedFetch(timeoutMs = 2400): typeof globalThis.fetch {
+  return (input, init) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    if (init?.signal) {
+      init.signal.addEventListener("abort", () => controller.abort(), {
+        once: true,
+      });
+    }
+    return globalThis
+      .fetch(input, { ...init, signal: controller.signal })
+      .finally(() => clearTimeout(timer));
+  };
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`${label} timed out after ${ms}ms`));
+    }, ms);
+    promise.then(
+      (val) => {
+        clearTimeout(timer);
+        resolve(val);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
 }
 
 export function getDefaultPortfolioData(): PortfolioCmsData {
@@ -93,19 +134,48 @@ function mergeWithDefaults(partial: Partial<PortfolioCmsData>): PortfolioCmsData
   };
 }
 
-export async function getPortfolioData(): Promise<PortfolioCmsData> {
+async function fetchPortfolioDataUncached(
+  strong = false
+): Promise<PortfolioCmsData> {
   if (shouldUseNetlifyBlobs()) {
+    if (!loggedEnvDiagnostic) {
+      loggedEnvDiagnostic = true;
+      console.info("[CMS] Blobs env check:", {
+        hasGlobalCtx: Boolean(
+          (globalThis as Record<string, unknown>).netlifyBlobsContext
+        ),
+        hasEnvCtx: Boolean(process.env.NETLIFY_BLOBS_CONTEXT),
+        hasSiteId: Boolean(process.env.SITE_ID),
+        context: process.env.CONTEXT || "unknown",
+      });
+    }
+
+    if (!hasBlobsRuntimeContext()) {
+      console.warn(
+        "[CMS] NETLIFY_BLOBS_CONTEXT not present; serving baseline defaults."
+      );
+      return getDefaultPortfolioData();
+    }
+
     try {
       const { contentStore } = getStoreNames();
-      const store = getStore({ name: contentStore, consistency: "strong" });
-      const stored = (await store.get(CONTENT_KEY, {
-        type: "json",
-      })) as Partial<PortfolioCmsData> | null;
+      const store = getStore({
+        name: contentStore,
+        consistency: strong ? "strong" : "eventual",
+        fetch: createTimedFetch(2200),
+      });
+      const stored = (await withTimeout(
+        store.get(CONTENT_KEY, { type: "json" }),
+        READ_TIMEOUT_MS,
+        "Blobs store.get"
+      )) as Partial<PortfolioCmsData> | null;
+
       if (stored) {
         return mergeWithDefaults(stored);
       }
       return getDefaultPortfolioData();
-    } catch {
+    } catch (err) {
+      console.warn("[CMS] Falling back to defaults after Blobs read error:", err);
       return getDefaultPortfolioData();
     }
   }
@@ -119,6 +189,28 @@ export async function getPortfolioData(): Promise<PortfolioCmsData> {
   }
 }
 
+const getCachedRequestPortfolioData = cache(async (): Promise<PortfolioCmsData> => {
+  const now = Date.now();
+  if (memoryCache && memoryCache.expiresAt > now) {
+    return memoryCache.data;
+  }
+  const data = await fetchPortfolioDataUncached(false);
+  memoryCache = {
+    data,
+    expiresAt: now + MEMORY_CACHE_TTL_MS,
+  };
+  return data;
+});
+
+export async function getPortfolioData(options?: {
+  strong?: boolean;
+}): Promise<PortfolioCmsData> {
+  if (options?.strong) {
+    return fetchPortfolioDataUncached(true);
+  }
+  return getCachedRequestPortfolioData();
+}
+
 export async function savePortfolioData(
   nextData: Omit<PortfolioCmsData, "updatedAt">
 ): Promise<PortfolioCmsData> {
@@ -129,17 +221,30 @@ export async function savePortfolioData(
 
   if (shouldUseNetlifyBlobs()) {
     const { contentStore } = getStoreNames();
-    const store = getStore({ name: contentStore, consistency: "strong" });
-    await store.setJSON(CONTENT_KEY, payload);
-    return payload;
+    const store = getStore({
+      name: contentStore,
+      consistency: "strong",
+      fetch: createTimedFetch(5000),
+    });
+    await withTimeout(
+      store.setJSON(CONTENT_KEY, payload),
+      6000,
+      "Blobs store.setJSON"
+    );
+  } else {
+    await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
+    await fs.writeFile(
+      LOCAL_CONTENT_FILE,
+      JSON.stringify(payload, null, 2),
+      "utf8"
+    );
   }
 
-  await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
-  await fs.writeFile(
-    LOCAL_CONTENT_FILE,
-    JSON.stringify(payload, null, 2),
-    "utf8"
-  );
+  memoryCache = {
+    data: payload,
+    expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+  };
+
   return payload;
 }
 
@@ -148,16 +253,21 @@ export async function resetPortfolioData(): Promise<PortfolioCmsData> {
 
   if (shouldUseNetlifyBlobs()) {
     const { contentStore } = getStoreNames();
-    const store = getStore({ name: contentStore, consistency: "strong" });
-    await store.delete(CONTENT_KEY);
-    return defaults;
+    const store = getStore({
+      name: contentStore,
+      consistency: "strong",
+      fetch: createTimedFetch(5000),
+    });
+    await withTimeout(store.delete(CONTENT_KEY), 6000, "Blobs store.delete");
+  } else {
+    try {
+      await fs.unlink(LOCAL_CONTENT_FILE);
+    } catch {
+      // File may not exist
+    }
   }
 
-  try {
-    await fs.unlink(LOCAL_CONTENT_FILE);
-  } catch {
-    // File may not exist
-  }
+  memoryCache = null;
   return defaults;
 }
 
@@ -180,11 +290,19 @@ export async function saveMediaFile(params: {
 
   if (shouldUseNetlifyBlobs()) {
     const { mediaStore } = getStoreNames();
-    const store = getStore({ name: mediaStore, consistency: "strong" });
-    const bytes = new Uint8Array(params.buffer);
-    await store.set(key, bytes.buffer, {
-      metadata: { contentType: params.contentType },
+    const store = getStore({
+      name: mediaStore,
+      consistency: "strong",
+      fetch: createTimedFetch(8000),
     });
+    const bytes = new Uint8Array(params.buffer);
+    await withTimeout(
+      store.set(key, bytes.buffer, {
+        metadata: { contentType: params.contentType },
+      }),
+      9000,
+      "Blobs media store.set"
+    );
   } else {
     await fs.mkdir(LOCAL_MEDIA_DIR, { recursive: true });
     await fs.writeFile(path.join(LOCAL_MEDIA_DIR, key), params.buffer);
@@ -212,15 +330,24 @@ export async function getMediaFile(
   if (shouldUseNetlifyBlobs()) {
     try {
       const { mediaStore } = getStoreNames();
-      const store = getStore({ name: mediaStore, consistency: "strong" });
-      const entry = await store.getWithMetadata(key, { type: "arrayBuffer" });
+      const store = getStore({
+        name: mediaStore,
+        consistency: "eventual",
+        fetch: createTimedFetch(3500),
+      });
+      const entry = await withTimeout(
+        store.getWithMetadata(key, { type: "arrayBuffer" }),
+        4000,
+        "Blobs media getWithMetadata"
+      );
       if (entry === null) return null;
       const contentType =
         typeof entry.metadata?.contentType === "string"
           ? entry.metadata.contentType
           : "application/octet-stream";
       return { data: entry.data, contentType };
-    } catch {
+    } catch (err) {
+      console.warn("[CMS] Media Blobs read error:", err);
       return null;
     }
   }

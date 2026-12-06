@@ -17,7 +17,7 @@ export default async function AdminPage() {
   const session = await getAdminSession();
   const initialData = session.authenticated
     ? {
-        ...(await getPortfolioData()),
+        ...(await getPortfolioData({ strong: true })),
         storageMode: getStorageMode(),
       }
     : undefined;
