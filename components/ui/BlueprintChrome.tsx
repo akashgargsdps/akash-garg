@@ -34,7 +34,7 @@ export function ScrollProgressBar() {
       ref={barRef}
       aria-hidden="true"
       style={{ transform: "scaleX(0)" }}
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)] transition-transform duration-75"
+      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)] will-change-transform"
     />
   );
 }

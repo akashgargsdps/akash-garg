@@ -3,16 +3,12 @@ import { getPortfolioData } from "@/lib/cms-store";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ImpactStrip } from "@/components/sections/ImpactStrip";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { AiAgenticSection } from "@/components/sections/AiAgenticSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
 
 export const dynamic = "force-dynamic";
 
-const ExperienceSection = dynamicImport(() =>
-  import("@/components/sections/ExperienceSection").then(
-    (m) => m.ExperienceSection
-  )
-);
 const SignatureWorkSection = dynamicImport(() =>
   import("@/components/sections/SignatureWorkSection").then(
     (m) => m.SignatureWorkSection
@@ -37,24 +33,12 @@ export default async function HomePage() {
       <ImpactStrip profile={profile} />
       <AboutSection profile={profile} />
       <ExperienceSection profile={profile} />
-      <div className="cv-auto">
-        <SignatureWorkSection profile={profile} />
-      </div>
-      <div className="cv-auto">
-        <ProjectsSection projects={projects} />
-      </div>
-      <div className="cv-auto">
-        <SkillsSection profile={profile} />
-      </div>
-      <div className="cv-auto">
-        <AiAgenticSection profile={profile} />
-      </div>
-      <div className="cv-auto">
-        <CredentialsSection profile={profile} />
-      </div>
-      <div className="cv-auto">
-        <ContactSection profile={profile} />
-      </div>
+      <SignatureWorkSection profile={profile} />
+      <ProjectsSection projects={projects} />
+      <SkillsSection profile={profile} />
+      <AiAgenticSection profile={profile} />
+      <CredentialsSection profile={profile} />
+      <ContactSection profile={profile} />
     </>
   );
 }

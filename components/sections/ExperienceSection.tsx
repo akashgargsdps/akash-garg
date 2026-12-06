@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Briefcase, ChevronDown } from "lucide-react";
 import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
-import { AsyncMotionBoundary } from "@/components/providers/AsyncMotionBoundary";
 
-export function ExperienceSection({ profile = defaultProfile }: { profile?: ProfileData }) {
+export function ExperienceSection({
+  profile = defaultProfile,
+}: {
+  profile?: ProfileData;
+}) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const spineRef = useRef<HTMLDivElement | null>(null);
-  const prefersReduced = useReducedMotion();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     ups: true,
     "avis-budget": false,
@@ -18,62 +19,48 @@ export function ExperienceSection({ profile = defaultProfile }: { profile?: Prof
   });
 
   useEffect(() => {
-    if (prefersReduced || !sectionRef.current || !spineRef.current) return;
+    const section = sectionRef.current;
+    const spine = spineRef.current;
+    if (!section || !spine) return;
 
-    let revertCtx: (() => void) | undefined;
-    let cancelled = false;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) {
+      spine.style.transform = "scaleY(1)";
+      return;
+    }
 
-    const initScrollTimeline = async () => {
-      const { default: gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      if (cancelled || !sectionRef.current || !spineRef.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          spineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 65%",
-              end: "bottom 75%",
-              scrub: 0.5,
-            },
-          }
-        );
-      }, sectionRef);
-
-      revertCtx = () => ctx.revert();
+    let rafId = 0;
+    const updateSpine = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.72;
+      const total = rect.height * 0.75;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, total)));
+      spine.style.transform = `scaleY(${progress})`;
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          observer.disconnect();
-          void initScrollTimeline();
-        }
-      },
-      { rootMargin: "300px" }
-    );
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateSpine);
+      }
+    };
 
-    observer.observe(sectionRef.current);
-
+    updateSpine();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      cancelled = true;
-      observer.disconnect();
-      revertCtx?.();
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [prefersReduced]);
+  }, []);
 
   const toggleItem = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
-    <AsyncMotionBoundary>
     <section
       id="experience"
       ref={sectionRef}
@@ -101,25 +88,19 @@ export function ExperienceSection({ profile = defaultProfile }: { profile?: Prof
             aria-hidden="true"
             className="absolute bottom-2 left-[9px] top-2 w-[2px] bg-[var(--border-hairline)] sm:left-[15px]"
           />
-          {/* Scroll-drawn active spine */}
+          {/* Scroll-drawn active spine (GPU compositor transform only) */}
           <div
             ref={spineRef}
             aria-hidden="true"
-            className="absolute bottom-2 left-[9px] top-2 w-[2px] origin-top bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)] sm:left-[15px]"
+            style={{ transform: "scaleY(0)" }}
+            className="absolute bottom-2 left-[9px] top-2 w-[2px] origin-top bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)] will-change-transform sm:left-[15px]"
           />
 
           <div className="space-y-6">
-            {profile.experience.map((item, idx) => {
+            {profile.experience.map((item) => {
               const isOpen = Boolean(expandedIds[item.id]);
               return (
-                <m.article
-                  key={item.id}
-                  initial={prefersReduced ? false : { opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, delay: prefersReduced ? 0 : idx * 0.06 }}
-                  className="relative"
-                >
+                <article key={item.id} className="relative">
                   {/* Timeline node marker */}
                   <span
                     aria-hidden="true"
@@ -174,51 +155,46 @@ export function ExperienceSection({ profile = defaultProfile }: { profile?: Prof
                       </span>
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <m.div
-                          id={`exp-panel-${item.id}`}
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-[var(--border-hairline)] px-5 pb-6 pt-5 sm:px-7">
-                            <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                              {item.highlights.map((bullet, bIdx) => (
-                                <li key={bIdx} className="flex gap-3">
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                                  />
-                                  <span>{bullet}</span>
-                                </li>
-                              ))}
-                            </ul>
-
-                            <div className="mt-5 flex flex-wrap gap-1.5">
-                              {item.stack.map((tech) => (
+                    <div
+                      id={`exp-panel-${item.id}`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="border-t border-[var(--border-hairline)] px-5 pb-6 pt-5 sm:px-7">
+                          <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                            {item.highlights.map((bullet, bIdx) => (
+                              <li key={bIdx} className="flex gap-3">
                                 <span
-                                  key={tech}
-                                  className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
+                                  aria-hidden="true"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                                />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="mt-5 flex flex-wrap gap-1.5">
+                            {item.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
                           </div>
-                        </m.div>
-                      )}
-                    </AnimatePresence>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </m.article>
+                </article>
               );
             })}
           </div>
         </div>
       </div>
     </section>
-    </AsyncMotionBoundary>
   );
 }

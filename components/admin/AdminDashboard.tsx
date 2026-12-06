@@ -163,6 +163,11 @@ export function AdminDashboard({
   const notifyLiveTabs = () => {
     router.refresh();
     try {
+      window.localStorage.setItem("ag-cms-updated", String(Date.now()));
+    } catch {
+      // localStorage unavailable
+    }
+    try {
       const ch = new BroadcastChannel("ag-portfolio-cms");
       ch.postMessage({ type: "cms-updated", ts: Date.now() });
       ch.close();

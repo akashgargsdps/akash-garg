@@ -188,7 +188,7 @@ async function fetchPortfolioDataUncached(
 }
 
 const getCachedRequestPortfolioData = cache(async (): Promise<PortfolioCmsData> => {
-  return fetchPortfolioDataUncached(false);
+  return fetchPortfolioDataUncached(true);
 });
 
 export async function getPortfolioData(options?: {
