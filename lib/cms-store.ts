@@ -19,9 +19,7 @@ const LOCAL_CONTENT_FILE = path.join(LOCAL_DATA_DIR, "portfolio.json");
 const LOCAL_MEDIA_DIR = path.join(LOCAL_DATA_DIR, "media");
 const CONTENT_KEY = "portfolio-content-v1";
 const READ_TIMEOUT_MS = 2800;
-const MEMORY_CACHE_TTL_MS = 10_000;
 
-let memoryCache: { data: PortfolioCmsData; expiresAt: number } | null = null;
 let loggedEnvDiagnostic = false;
 
 function getStoreNames() {
@@ -190,16 +188,7 @@ async function fetchPortfolioDataUncached(
 }
 
 const getCachedRequestPortfolioData = cache(async (): Promise<PortfolioCmsData> => {
-  const now = Date.now();
-  if (memoryCache && memoryCache.expiresAt > now) {
-    return memoryCache.data;
-  }
-  const data = await fetchPortfolioDataUncached(false);
-  memoryCache = {
-    data,
-    expiresAt: now + MEMORY_CACHE_TTL_MS,
-  };
-  return data;
+  return fetchPortfolioDataUncached(false);
 });
 
 export async function getPortfolioData(options?: {
@@ -240,11 +229,6 @@ export async function savePortfolioData(
     );
   }
 
-  memoryCache = {
-    data: payload,
-    expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
-  };
-
   return payload;
 }
 
@@ -267,7 +251,6 @@ export async function resetPortfolioData(): Promise<PortfolioCmsData> {
     }
   }
 
-  memoryCache = null;
   return defaults;
 }
 
