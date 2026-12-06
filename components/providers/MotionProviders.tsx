@@ -1,9 +1,30 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { CustomCursor, ScrollProgressBar } from "@/components/ui/BlueprintChrome";
 
 export function MotionProviders({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+
+  useEffect(() => {
+    let ch: BroadcastChannel | null = null;
+    try {
+      ch = new BroadcastChannel("ag-portfolio-cms");
+      ch.onmessage = (event) => {
+        if (event.data?.type === "cms-updated") {
+          router.refresh();
+        }
+      };
+    } catch {
+      // BroadcastChannel unsupported
+    }
+
+    return () => {
+      ch?.close();
+    };
+  }, [router]);
+
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

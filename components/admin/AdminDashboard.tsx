@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   Download,
@@ -44,6 +44,7 @@ export function AdminDashboard({
   initialSession,
   initialData,
 }: AdminDashboardProps) {
+  const router = useRouter();
   const [authenticated, setAuthenticated] = useState(
     initialSession.authenticated
   );
@@ -159,6 +160,17 @@ export function AdminDashboard({
     }
   };
 
+  const notifyLiveTabs = () => {
+    router.refresh();
+    try {
+      const ch = new BroadcastChannel("ag-portfolio-cms");
+      ch.postMessage({ type: "cms-updated", ts: Date.now() });
+      ch.close();
+    } catch {
+      // BroadcastChannel unavailable
+    }
+  };
+
   const handleSave = async () => {
     if (!profile || !projects) return;
     setSaving(true);
@@ -178,7 +190,8 @@ export function AdminDashboard({
       }
       setUpdatedAt(data.updatedAt || new Date().toISOString());
       setDirty(false);
-      showToast("ok", "Saved and published to live portfolio.");
+      notifyLiveTabs();
+      showToast("ok", "Saved and published. Live pages refreshed.");
     } catch {
       showToast("err", "Network error while saving.");
     } finally {
@@ -197,6 +210,7 @@ export function AdminDashboard({
     const res = await fetch("/api/admin/content/reset", { method: "POST" });
     if (res.ok) {
       await loadContent();
+      notifyLiveTabs();
       showToast("ok", "Restored baseline portfolio defaults.");
     } else {
       showToast("err", "Failed to reset defaults.");
@@ -362,14 +376,15 @@ export function AdminDashboard({
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Export JSON
             </button>
-            <Link
+            <a
               href="/"
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs text-[var(--ink-secondary)] hover:border-[var(--accent)]"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               View Live
-            </Link>
+            </a>
             <button
               type="button"
               onClick={handleReset}
