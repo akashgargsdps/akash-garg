@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, GitFork, Layers, Play, ShieldAlert, Zap } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 import { AsyncMotionBoundary } from "@/components/providers/AsyncMotionBoundary";
 
@@ -15,7 +15,7 @@ const vendors = [
   { id: "v3", name: "Vendor C", seqDelay: 0.6, beforeWidth: 34, afterWidth: 44 },
 ];
 
-export function SignatureWorkSection() {
+export function SignatureWorkSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   const prefersReduced = useReducedMotion();
   const [mode, setMode] = useState<RouteMode>("after");
   const [traceRun, setTraceRun] = useState(1);

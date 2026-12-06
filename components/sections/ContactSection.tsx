@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import { Check, Copy, Mail, Send } from "lucide-react";
 import { LinkedInIcon } from "@/components/ui/BrandIcons";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { MagneticWrap, SectionHeader } from "@/components/ui/BlueprintChrome";
 
-export function ContactSection() {
+export function ContactSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");

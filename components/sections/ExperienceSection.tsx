@@ -3,11 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Briefcase, ChevronDown } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 import { AsyncMotionBoundary } from "@/components/providers/AsyncMotionBoundary";
 
-export function ExperienceSection() {
+export function ExperienceSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const spineRef = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();

@@ -1,9 +1,9 @@
 import React from "react";
 import { Award, BadgeCheck, GraduationCap, Trophy } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 
-export function CredentialsSection() {
+export function CredentialsSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   return (
     <section
       id="credentials"

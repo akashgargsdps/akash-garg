@@ -2,16 +2,26 @@
 
 import React, { useState } from "react";
 import { Cpu, Sparkles } from "lucide-react";
-import { profile, type SkillItem } from "@/data/profile";
+import {
+  profile as defaultProfile,
+  type ProfileData,
+  type SkillItem,
+} from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 
-export function SkillsSection() {
-  const initialSkill = profile.skillGroups[0].items[1]; // Claude Code
+export function SkillsSection({ profile = defaultProfile }: { profile?: ProfileData }) {
+  const fallbackSkill: SkillItem = {
+    name: "Java",
+    context: "Primary backend language.",
+  };
+  const firstGroup = profile.skillGroups[0];
+  const initialSkill =
+    firstGroup?.items[1] ?? firstGroup?.items[0] ?? fallbackSkill;
   const [activeSkill, setActiveSkill] = useState<{
     group: string;
     item: SkillItem;
   }>({
-    group: profile.skillGroups[0].category,
+    group: firstGroup?.category ?? "Core",
     item: initialSkill,
   });
 

@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+import { getPortfolioData } from "@/lib/cms-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://akashgarg.dev";
+  const { projects } = await getPortfolioData();
 
   const projectRoutes = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,

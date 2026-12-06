@@ -1,11 +1,11 @@
 import React from "react";
 import { Award, Bot, Cpu, Network, Sparkles } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 
 const pillarIcons = [Bot, Network, Cpu];
 
-export function AiAgenticSection() {
+export function AiAgenticSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   return (
     <section
       id="ai-agentic"

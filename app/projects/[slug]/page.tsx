@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, projects } from "@/data/projects";
+import { getPortfolioData } from "@/lib/cms-store";
 import { CaseStudyView } from "@/components/projects/CaseStudyView";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -15,7 +11,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { projects } = await getPortfolioData();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) {
     return { title: "Project Not Found" };
   }
@@ -37,6 +34,7 @@ export default async function ProjectCaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const { projects } = await getPortfolioData();
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) {
     notFound();

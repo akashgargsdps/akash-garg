@@ -8,7 +8,7 @@ import { ArrowUpRight, ExternalLink, Sparkles } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import {
   projectCategories,
-  projects,
+  projects as defaultProjects,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/projects";
@@ -78,6 +78,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           alt={project.coverAlt}
           width={1200}
           height={750}
+          unoptimized={
+            project.coverImage.startsWith("/api/media/") ||
+            project.coverImage.startsWith("http")
+          }
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -177,13 +181,17 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({
+  projects = defaultProjects,
+}: {
+  projects?: ProjectItem[];
+}) {
   const [selected, setSelected] = useState<"All" | ProjectCategory>("All");
 
   const filtered = useMemo(() => {
     if (selected === "All") return projects;
     return projects.filter((p) => p.categories.includes(selected));
-  }, [selected]);
+  }, [projects, selected]);
 
   return (
     <AsyncMotionBoundary>

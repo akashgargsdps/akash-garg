@@ -1,54 +1,59 @@
-import dynamic from "next/dynamic";
+import dynamicImport from "next/dynamic";
+import { getPortfolioData } from "@/lib/cms-store";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ImpactStrip } from "@/components/sections/ImpactStrip";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { AiAgenticSection } from "@/components/sections/AiAgenticSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
 
-const ExperienceSection = dynamic(() =>
+export const dynamic = "force-dynamic";
+
+const ExperienceSection = dynamicImport(() =>
   import("@/components/sections/ExperienceSection").then(
     (m) => m.ExperienceSection
   )
 );
-const SignatureWorkSection = dynamic(() =>
+const SignatureWorkSection = dynamicImport(() =>
   import("@/components/sections/SignatureWorkSection").then(
     (m) => m.SignatureWorkSection
   )
 );
-const ProjectsSection = dynamic(() =>
+const ProjectsSection = dynamicImport(() =>
   import("@/components/sections/ProjectsSection").then((m) => m.ProjectsSection)
 );
-const SkillsSection = dynamic(() =>
+const SkillsSection = dynamicImport(() =>
   import("@/components/sections/SkillsSection").then((m) => m.SkillsSection)
 );
-const ContactSection = dynamic(() =>
+const ContactSection = dynamicImport(() =>
   import("@/components/sections/ContactSection").then((m) => m.ContactSection)
 );
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { profile, projects } = await getPortfolioData();
+
   return (
     <>
-      <HeroSection />
-      <ImpactStrip />
-      <AboutSection />
-      <ExperienceSection />
+      <HeroSection profile={profile} />
+      <ImpactStrip profile={profile} />
+      <AboutSection profile={profile} />
+      <ExperienceSection profile={profile} />
       <div className="cv-auto">
-        <SignatureWorkSection />
+        <SignatureWorkSection profile={profile} />
       </div>
       <div className="cv-auto">
-        <ProjectsSection />
+        <ProjectsSection projects={projects} />
       </div>
       <div className="cv-auto">
-        <SkillsSection />
+        <SkillsSection profile={profile} />
       </div>
       <div className="cv-auto">
-        <AiAgenticSection />
+        <AiAgenticSection profile={profile} />
       </div>
       <div className="cv-auto">
-        <CredentialsSection />
+        <CredentialsSection profile={profile} />
       </div>
       <div className="cv-auto">
-        <ContactSection />
+        <ContactSection profile={profile} />
       </div>
     </>
   );

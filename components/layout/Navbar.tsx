@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 const navLinks = [
@@ -16,7 +16,7 @@ const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export function Navbar() {
+export function Navbar({ profile = defaultProfile }: { profile?: ProfileData }) {
   const { theme, toggleTheme, mounted } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 

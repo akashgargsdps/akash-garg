@@ -5,11 +5,13 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
-import { profile } from "@/data/profile";
+import { getPortfolioData } from "@/lib/cms-store";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { MotionProviders } from "@/components/providers/MotionProviders";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+
+export const dynamic = "force-dynamic";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -34,54 +36,57 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://akashgarg.dev";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: `${profile.name} — ${profile.title}`,
-    template: `%s | ${profile.name}`,
-  },
-  description: profile.summary,
-  keywords: [
-    "Akash Garg",
-    "Senior Java Backend Developer",
-    "Apache Camel",
-    "Spring Boot",
-    "Microservices",
-    "Enterprise Integration",
-    "AWS",
-    "Azure DevOps",
-    "Claude Code",
-    "Model Context Protocol",
-    "MCP",
-  ],
-  authors: [{ name: profile.name }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.oneLiner,
-    siteName: `${profile.name} Portfolio`,
-    images: [
-      {
-        url: "/images/og-cover.png",
-        width: 1200,
-        height: 630,
-        alt: `${profile.name} — ${profile.title}`,
-      },
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolioData();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${profile.name} — ${profile.title}`,
+      template: `%s | ${profile.name}`,
+    },
+    description: profile.summary,
+    keywords: [
+      profile.name,
+      "Senior Java Backend Developer",
+      "Apache Camel",
+      "Spring Boot",
+      "Microservices",
+      "Enterprise Integration",
+      "AWS",
+      "Azure DevOps",
+      "Claude Code",
+      "Model Context Protocol",
+      "MCP",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.oneLiner,
-    images: ["/images/og-cover.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    authors: [{ name: profile.name }],
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: siteUrl,
+      title: `${profile.name} — ${profile.title}`,
+      description: profile.oneLiner,
+      siteName: `${profile.name} Portfolio`,
+      images: [
+        {
+          url: "/images/og-cover.png",
+          width: 1200,
+          height: 630,
+          alt: `${profile.name} — ${profile.title}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${profile.name} — ${profile.title}`,
+      description: profile.oneLiner,
+      images: ["/images/og-cover.png"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -101,41 +106,43 @@ const themeInitScript = `
 })();
 `;
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.title,
-  description: profile.summary,
-  email: `mailto:${profile.contact.email}`,
-  url: siteUrl,
-  sameAs: [profile.contact.linkedinUrl],
-  worksFor: {
-    "@type": "Organization",
-    name: profile.employer,
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: profile.education.institution,
-  },
-  knowsAbout: [
-    "Java",
-    "Spring Boot",
-    "Apache Camel",
-    "Microservices",
-    "Enterprise Integration",
-    "AWS",
-    "Azure DevOps",
-    "Claude Code",
-    "Model Context Protocol",
-  ],
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { profile } = await getPortfolioData();
+
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.title,
+    description: profile.summary,
+    email: `mailto:${profile.contact.email}`,
+    url: siteUrl,
+    sameAs: [profile.contact.linkedinUrl],
+    worksFor: {
+      "@type": "Organization",
+      name: profile.employer,
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: profile.education.institution,
+    },
+    knowsAbout: [
+      "Java",
+      "Spring Boot",
+      "Apache Camel",
+      "Microservices",
+      "Enterprise Integration",
+      "AWS",
+      "Azure DevOps",
+      "Claude Code",
+      "Model Context Protocol",
+    ],
+  };
+
   return (
     <html
       lang="en"
@@ -158,11 +165,11 @@ export default function RootLayout({
         </a>
         <ThemeProvider>
           <MotionProviders>
-            <Navbar />
+            <Navbar profile={profile} />
             <main id="main-content" className="flex-1">
               {children}
             </main>
-            <Footer />
+            <Footer profile={profile} />
           </MotionProviders>
         </ThemeProvider>
       </body>

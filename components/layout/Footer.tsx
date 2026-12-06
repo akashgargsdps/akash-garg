@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Lock, Mail } from "lucide-react";
 import { LinkedInIcon } from "@/components/ui/BrandIcons";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 
 const footerLinks = [
   { href: "/#about", label: "About" },
@@ -17,7 +17,7 @@ const footerLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export function Footer() {
+export function Footer({ profile = defaultProfile }: { profile?: ProfileData }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -96,7 +96,16 @@ export function Footer() {
             © {new Date().getFullYear()} {profile.name}. Built with Next.js,
             TypeScript & Tailwind CSS.
           </p>
-          <p>SYS.STATUS: OPERATIONAL // WCAG AA</p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              Admin
+            </Link>
+            <span>SYS.STATUS: OPERATIONAL // WCAG AA</span>
+          </div>
         </div>
       </div>
     </footer>

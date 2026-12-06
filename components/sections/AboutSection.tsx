@@ -1,10 +1,13 @@
 import React from "react";
 import Image from "next/image";
 import { Building2, MapPin, ShieldCheck } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 
-export function AboutSection() {
+export function AboutSection({ profile = defaultProfile }: { profile?: ProfileData }) {
+  const photoSrc = profile.photoPlaceholder.src;
+  const isDynamicMedia =
+    photoSrc.startsWith("/api/media/") || photoSrc.startsWith("http");
   return (
     <section
       id="about"
@@ -23,20 +26,23 @@ export function AboutSection() {
             <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
               <div className="relative aspect-square overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
                 <Image
-                  src={profile.photoPlaceholder.src}
+                  src={photoSrc}
                   alt={profile.photoPlaceholder.alt}
                   width={640}
                   height={640}
+                  unoptimized={isDynamicMedia}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-2 font-mono text-xs">
-                  <span className="font-semibold text-[var(--accent)]">
-                    {profile.photoPlaceholder.label}
-                  </span>
-                  <span className="text-[var(--ink-muted)]">
-                    /public/images/avatar
-                  </span>
-                </div>
+                {profile.photoPlaceholder.label ? (
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-2 font-mono text-xs">
+                    <span className="font-semibold text-[var(--accent)]">
+                      {profile.photoPlaceholder.label}
+                    </span>
+                    <span className="text-[var(--ink-muted)]">
+                      /public/images/avatar
+                    </span>
+                  </div>
+                ) : null}
               </div>
 
               <div className="mt-3 space-y-2 px-1 pb-1 font-mono text-xs text-[var(--ink-secondary)]">

@@ -39,6 +39,9 @@ yarn-error.log*
 # netlify
 .netlify
 
+# local CMS dev data
+.cms-data
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

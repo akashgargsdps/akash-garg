@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 
 function AnimatedCounter({
   value,
@@ -65,7 +65,7 @@ function AnimatedCounter({
   );
 }
 
-export function ImpactStrip() {
+export function ImpactStrip({ profile = defaultProfile }: { profile?: ProfileData }) {
   return (
     <section
       aria-label="Key Career Impact Metrics"

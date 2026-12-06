@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { ArrowRight, Download, Mail, Terminal } from "lucide-react";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 
 interface GraphNode {
   x: number;
@@ -279,7 +279,7 @@ function ServiceTopologyCanvas() {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({ profile = defaultProfile }: { profile?: ProfileData }) {
   return (
     <section
       id="hero"

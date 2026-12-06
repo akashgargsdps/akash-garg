@@ -111,6 +111,10 @@ export function CaseStudyView({
               width={1200}
               height={750}
               priority
+              unoptimized={
+                project.coverImage.startsWith("/api/media/") ||
+                project.coverImage.startsWith("http")
+              }
               className="h-full w-full object-cover"
             />
           </div>
