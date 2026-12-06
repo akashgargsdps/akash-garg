@@ -67,9 +67,16 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
     <section id="contact" className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="09 // CONTACT"
-          title="Initiate a Conversation"
-          description="Reach out for senior Java backend engineering, enterprise integration architecture, or agentic AI collaboration."
+          eyebrow={
+            profile.sectionHeaders?.contact.eyebrow ?? "09 // CONTACT"
+          }
+          title={
+            profile.sectionHeaders?.contact.title ?? "Initiate a Conversation"
+          }
+          description={
+            profile.sectionHeaders?.contact.description ??
+            "Reach out for senior Java backend engineering, enterprise integration architecture, or agentic AI collaboration."
+          }
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
@@ -80,7 +87,8 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
                 Direct Channels
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Prefer direct outreach? Send an email or connect on LinkedIn.
+                {profile.contactSection?.directChannelsBody ??
+                  "Prefer direct outreach? Send an email or connect on LinkedIn."}
               </p>
 
               <div className="mt-5 space-y-3">

@@ -34,7 +34,10 @@ export default async function HomePage() {
       <AboutSection profile={profile} />
       <ExperienceSection profile={profile} />
       <SignatureWorkSection profile={profile} />
-      <ProjectsSection projects={projects} />
+      <ProjectsSection
+        projects={projects}
+        header={profile.sectionHeaders?.projects}
+      />
       <SkillsSection profile={profile} />
       <AiAgenticSection profile={profile} />
       <CredentialsSection profile={profile} />

@@ -34,8 +34,9 @@ export function Footer({ profile = defaultProfile }: { profile?: ProfileData }) 
               <span>{profile.name}</span>
             </div>
             <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-              {profile.title}. Enterprise case studies are generalized and
-              non-confidential.
+              {profile.title}.{" "}
+              {profile.contactSection?.footerNote ??
+                "Enterprise case studies are generalized and non-confidential."}
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a

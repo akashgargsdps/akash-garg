@@ -8,6 +8,18 @@ export function AboutSection({ profile = defaultProfile }: { profile?: ProfileDa
   const photoSrc = profile.photoPlaceholder.src;
   const isDynamicMedia =
     photoSrc.startsWith("/api/media/") || photoSrc.startsWith("http");
+  const header = profile.sectionHeaders?.about ?? {
+    eyebrow: "01 // ABOUT",
+    title: "Backend Craft Meets Enterprise Integration & Agentic AI",
+    description:
+      "Seven-plus years building fault-tolerant middleware, leading engineering teams, and scaling developer workflows.",
+  };
+  const highlights = profile.aboutHighlights ?? [
+    { label: "Domains", value: "Logistics, Connected Car, Healthcare" },
+    { label: "Leadership", value: "Led 7–8 Devs · Mentored 4–5 Juniors" },
+    { label: "AI Credential", value: "Claude Certified Associate", accent: true },
+  ];
+
   return (
     <section
       id="about"
@@ -15,9 +27,9 @@ export function AboutSection({ profile = defaultProfile }: { profile?: ProfileDa
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="01 // ABOUT"
-          title="Backend Craft Meets Enterprise Integration & Agentic AI"
-          description="Seven-plus years building fault-tolerant middleware, leading engineering teams, and scaling developer workflows."
+          eyebrow={header.eyebrow}
+          title={header.title}
+          description={header.description}
         />
 
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -76,31 +88,31 @@ export function AboutSection({ profile = defaultProfile }: { profile?: ProfileDa
               </div>
 
               <div className="mt-7 grid gap-3 border-t border-[var(--border-hairline)] pt-6 sm:grid-cols-3">
-                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
-                  <div className="font-mono text-[11px] text-[var(--ink-muted)] uppercase">
-                    Domains
+                {highlights.map((card, idx) => (
+                  <div
+                    key={`${card.label}-${idx}`}
+                    className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
+                  >
+                    <div className="font-mono text-[11px] text-[var(--ink-muted)] uppercase">
+                      {card.label}
+                    </div>
+                    <div
+                      className={`mt-1 flex items-center gap-1.5 font-display text-sm font-semibold ${
+                        card.accent
+                          ? "text-[var(--telemetry)]"
+                          : "text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {card.accent ? (
+                        <ShieldCheck
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      {card.value}
+                    </div>
                   </div>
-                  <div className="mt-1 font-display text-sm font-semibold text-[var(--ink-primary)]">
-                    Logistics, Connected Car, Healthcare
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
-                  <div className="font-mono text-[11px] text-[var(--ink-muted)] uppercase">
-                    Leadership
-                  </div>
-                  <div className="mt-1 font-display text-sm font-semibold text-[var(--ink-primary)]">
-                    Led 7–8 Devs · Mentored 4–5 Juniors
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
-                  <div className="font-mono text-[11px] text-[var(--ink-muted)] uppercase">
-                    AI Credential
-                  </div>
-                  <div className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold text-[var(--telemetry)]">
-                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Claude Certified Associate
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

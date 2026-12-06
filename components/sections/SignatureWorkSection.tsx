@@ -144,10 +144,13 @@ export function SignatureWorkSection({ profile = defaultProfile }: { profile?: P
                 </span>
               </div>
 
-              {vendors.map((vendor, idx) => (
+              {vendors.map((vendor, idx) => {
+                const vendorName =
+                  profile.signatureWork.vendorLabels?.[idx] || vendor.name;
+                return (
                 <div key={`${vendor.id}-${traceRun}-${mode}`} className="space-y-1">
                   <div className="flex items-center justify-between font-mono text-[11px] text-[var(--ink-secondary)]">
-                    <span>{vendor.name}</span>
+                    <span>{vendorName}</span>
                     <span className="text-[10px] text-[var(--ink-muted)]">
                       {isParallel ? "parallel dispatch" : `wait step ${idx + 1}`}
                     </span>
@@ -170,7 +173,8 @@ export function SignatureWorkSection({ profile = defaultProfile }: { profile?: P
                     />
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="hidden justify-center lg:col-span-1 lg:flex">

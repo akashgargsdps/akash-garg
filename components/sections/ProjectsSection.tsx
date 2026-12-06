@@ -183,8 +183,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
 export function ProjectsSection({
   projects = defaultProjects,
+  header,
 }: {
   projects?: ProjectItem[];
+  header?: { eyebrow: string; title: string; description: string };
 }) {
   const [selected, setSelected] = useState<"All" | ProjectCategory>("All");
 
@@ -202,9 +204,14 @@ export function ProjectsSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="05 // PROJECTS & CASE STUDIES"
-            title="Selected Systems & Generalized Case Studies"
-            description="Enterprise case studies omit confidential system names and secrets. Personal/AI slots are clearly marked for your upcoming repositories."
+            eyebrow={header?.eyebrow ?? "05 // PROJECTS & CASE STUDIES"}
+            title={
+              header?.title ?? "Selected Systems & Generalized Case Studies"
+            }
+            description={
+              header?.description ??
+              "Enterprise case studies omit confidential system names and secrets. Personal/AI slots are clearly marked for your upcoming repositories."
+            }
           />
 
           {/* Filter Chips */}

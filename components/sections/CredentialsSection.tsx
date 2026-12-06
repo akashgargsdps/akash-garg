@@ -4,6 +4,11 @@ import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/BlueprintChrome";
 
 export function CredentialsSection({ profile = defaultProfile }: { profile?: ProfileData }) {
+  const educations =
+    profile.educations && profile.educations.length > 0
+      ? profile.educations
+      : [{ id: "primary-edu", ...profile.education }];
+
   return (
     <section
       id="credentials"
@@ -11,9 +16,18 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="08 // AWARDS, CERTIFICATIONS & EDUCATION"
-          title="Recognition & Academic Foundation"
-          description="Consistent delivery honors across Tata Consultancy Services alongside Anthropic and full-stack certifications."
+          eyebrow={
+            profile.sectionHeaders?.credentials.eyebrow ??
+            "08 // AWARDS, CERTIFICATIONS & EDUCATION"
+          }
+          title={
+            profile.sectionHeaders?.credentials.title ??
+            "Recognition & Academic Foundation"
+          }
+          description={
+            profile.sectionHeaders?.credentials.description ??
+            "Consistent delivery honors across Tata Consultancy Services alongside Anthropic and full-stack certifications."
+          }
         />
 
         {/* Awards Row */}
@@ -108,21 +122,28 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
               />
               Education
             </h3>
-            <div className="flex h-[calc(100%-2rem)] flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]">
-              <div>
-                <span className="inline-block rounded bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--accent)]">
-                  Class of {profile.education.year}
-                </span>
-                <h4 className="mt-3 font-display text-lg font-bold text-[var(--ink-primary)]">
-                  {profile.education.degree}
-                </h4>
-                <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-                  {profile.education.institution}
-                </p>
-              </div>
-              <div className="mt-5 border-t border-[var(--border-hairline)] pt-3 font-mono text-[11px] text-[var(--ink-muted)]">
-                UNDERGRADUATE ENGINEERING DEGREE
-              </div>
+            <div className="space-y-3">
+              {educations.map((edu) => (
+                <div
+                  key={edu.id}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]"
+                >
+                  <div>
+                    <span className="inline-block rounded bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--accent)]">
+                      Class of {edu.year}
+                    </span>
+                    <h4 className="mt-3 font-display text-lg font-bold text-[var(--ink-primary)]">
+                      {edu.degree}
+                    </h4>
+                    <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                      {edu.institution}
+                    </p>
+                  </div>
+                  <div className="mt-5 border-t border-[var(--border-hairline)] pt-3 font-mono text-[11px] text-[var(--ink-muted)]">
+                    UNDERGRADUATE ENGINEERING DEGREE
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

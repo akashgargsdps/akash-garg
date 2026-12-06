@@ -51,10 +51,30 @@ export interface CertificationItem {
   credentialUrl?: string;
 }
 
+export interface SectionHeaderConfig {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  year: string;
+}
+
+export interface AboutHighlight {
+  label: string;
+  value: string;
+  accent?: boolean;
+}
+
 export interface ProfileData {
   name: string;
   initials: string;
   title: string;
+  heroBadgeText?: string;
   taglineStack: string[];
   oneLiner: string;
   employer: string;
@@ -83,6 +103,7 @@ export interface ProfileData {
   };
   summary: string;
   aboutStory: string[];
+  aboutHighlights?: AboutHighlight[];
   impactMetrics: ImpactMetric[];
   skillGroups: SkillGroup[];
   aiShowcase: {
@@ -109,6 +130,7 @@ export interface ProfileData {
     institution: string;
     year: string;
   };
+  educations?: EducationItem[];
   signatureWork: {
     eyebrow: string;
     title: string;
@@ -118,6 +140,19 @@ export interface ProfileData {
     reductionPercent: number;
     dailyVolume: string;
     confidentialityNote: string;
+    vendorLabels?: string[];
+  };
+  sectionHeaders?: {
+    about: SectionHeaderConfig;
+    experience: SectionHeaderConfig;
+    projects: SectionHeaderConfig;
+    skills: SectionHeaderConfig;
+    credentials: SectionHeaderConfig;
+    contact: SectionHeaderConfig;
+  };
+  contactSection?: {
+    directChannelsBody: string;
+    footerNote: string;
   };
 }
 
@@ -125,6 +160,7 @@ export const profile: ProfileData = {
   name: "Akash Garg",
   initials: "AG",
   title: "Senior Java Backend & Integration Developer",
+  heroBadgeText: "Claude Certified Associate (Anthropic, Oct 2026)",
   taglineStack: [
     "Java",
     "Spring Boot",
@@ -164,6 +200,15 @@ export const profile: ProfileData = {
     "Over 7+ years as an IT Analyst at Tata Consultancy Services, I have focused on the backbone of enterprise systems: reliable backend services, message-driven middleware, and multi-vendor API orchestration across logistics, connected-car operations, and healthcare.",
     "My core craft spans designing Spring Boot microservices from scratch and engineering Apache Camel routes that translate XML, JSON, and Canonical Version 2 (CV2) payloads across ActiveMQ, WebSphere MQ (WMQ), and REST boundaries—scaling cleanly inside a 287+ microservice ecosystem.",
     "Alongside leading a 7–8 developer team, mentoring junior engineers, and supporting AWS and Azure DevOps delivery pipelines, I actively build agentic AI engineering workflows with Claude Code and the Model Context Protocol (MCP), backed by the Claude Certified Associate credential from Anthropic (Oct 2026).",
+  ],
+  aboutHighlights: [
+    { label: "Domains", value: "Logistics, Connected Car, Healthcare" },
+    { label: "Leadership", value: "Led 7–8 Devs · Mentored 4–5 Juniors" },
+    {
+      label: "AI Credential",
+      value: "Claude Certified Associate",
+      accent: true,
+    },
   ],
   impactMetrics: [
     {
@@ -600,6 +645,14 @@ export const profile: ProfileData = {
     institution: "Guru Gobind Singh Indraprastha University, Delhi",
     year: "2019",
   },
+  educations: [
+    {
+      id: "btech-ggsipu",
+      degree: "B.Tech (Computer Science & Engineering)",
+      institution: "Guru Gobind Singh Indraprastha University, Delhi",
+      year: "2019",
+    },
+  ],
   signatureWork: {
     eyebrow: "04 // SIGNATURE ARCHITECTURE",
     title: "Parallel Vendor-Aggregation Route Optimization",
@@ -611,5 +664,49 @@ export const profile: ProfileData = {
     dailyVolume: "200K+ req/day",
     confidentialityNote:
       "Generalized architectural representation. Proprietary client endpoints, schemas, and internal system names are omitted.",
+    vendorLabels: ["Vendor A", "Vendor B", "Vendor C"],
+  },
+  sectionHeaders: {
+    about: {
+      eyebrow: "01 // ABOUT",
+      title: "Backend Craft Meets Enterprise Integration & Agentic AI",
+      description:
+        "Seven-plus years building fault-tolerant middleware, leading engineering teams, and scaling developer workflows.",
+    },
+    experience: {
+      eyebrow: "02 // EXPERIENCE",
+      title: "Enterprise Delivery Timeline",
+      description:
+        "7+ years at Tata Consultancy Services (IT Analyst, 2019 – Present) delivering mission-critical backend platforms.",
+    },
+    projects: {
+      eyebrow: "05 // PROJECTS & CASE STUDIES",
+      title: "Selected Systems & Generalized Case Studies",
+      description:
+        "Enterprise case studies omit confidential system names and secrets. Personal/AI slots are clearly marked for your upcoming repositories.",
+    },
+    skills: {
+      eyebrow: "06 // TECHNICAL MATRIX",
+      title: "Skills & Architecture Stack",
+      description:
+        "Select or hover any capability chip to inspect how it is applied across enterprise middleware and agentic workflows.",
+    },
+    credentials: {
+      eyebrow: "08 // AWARDS, CERTIFICATIONS & EDUCATION",
+      title: "Recognition & Academic Foundation",
+      description:
+        "Consistent delivery honors across Tata Consultancy Services alongside Anthropic and full-stack certifications.",
+    },
+    contact: {
+      eyebrow: "09 // CONTACT",
+      title: "Initiate a Conversation",
+      description:
+        "Reach out for senior Java backend engineering, enterprise integration architecture, or agentic AI collaboration.",
+    },
+  },
+  contactSection: {
+    directChannelsBody:
+      "Prefer direct outreach? Send an email or connect on LinkedIn.",
+    footerNote: "Enterprise case studies are generalized and non-confidential.",
   },
 };

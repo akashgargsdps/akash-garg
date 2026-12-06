@@ -32,9 +32,16 @@ export function SkillsSection({ profile = defaultProfile }: { profile?: ProfileD
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="06 // TECHNICAL MATRIX"
-          title="Skills & Architecture Stack"
-          description="Select or hover any capability chip to inspect how it is applied across enterprise middleware and agentic workflows."
+          eyebrow={
+            profile.sectionHeaders?.skills.eyebrow ?? "06 // TECHNICAL MATRIX"
+          }
+          title={
+            profile.sectionHeaders?.skills.title ?? "Skills & Architecture Stack"
+          }
+          description={
+            profile.sectionHeaders?.skills.description ??
+            "Select or hover any capability chip to inspect how it is applied across enterprise middleware and agentic workflows."
+          }
         />
 
         {/* Live Telemetry Inspector */}

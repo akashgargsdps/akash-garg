@@ -121,6 +121,46 @@ function mergeWithDefaults(partial: Partial<PortfolioCmsData>): PortfolioCmsData
       ...base.profile.signatureWork,
       ...(incomingProfile.signatureWork ?? {}),
     },
+    sectionHeaders: {
+      about: {
+        ...base.profile.sectionHeaders!.about,
+        ...(incomingProfile.sectionHeaders?.about ?? {}),
+      },
+      experience: {
+        ...base.profile.sectionHeaders!.experience,
+        ...(incomingProfile.sectionHeaders?.experience ?? {}),
+      },
+      projects: {
+        ...base.profile.sectionHeaders!.projects,
+        ...(incomingProfile.sectionHeaders?.projects ?? {}),
+      },
+      skills: {
+        ...base.profile.sectionHeaders!.skills,
+        ...(incomingProfile.sectionHeaders?.skills ?? {}),
+      },
+      credentials: {
+        ...base.profile.sectionHeaders!.credentials,
+        ...(incomingProfile.sectionHeaders?.credentials ?? {}),
+      },
+      contact: {
+        ...base.profile.sectionHeaders!.contact,
+        ...(incomingProfile.sectionHeaders?.contact ?? {}),
+      },
+    },
+    contactSection: {
+      ...base.profile.contactSection!,
+      ...(incomingProfile.contactSection ?? {}),
+    },
+    educations:
+      Array.isArray(incomingProfile.educations) &&
+      incomingProfile.educations.length > 0
+        ? incomingProfile.educations
+        : [
+            {
+              id: "primary-edu",
+              ...(incomingProfile.education ?? base.profile.education),
+            },
+          ],
   };
 
   return {

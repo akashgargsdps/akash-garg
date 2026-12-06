@@ -309,7 +309,8 @@ export function HeroSection({ profile = defaultProfile }: { profile?: ProfileDat
               |
             </span>
             <span className="text-[var(--accent)]">
-              Claude Certified Associate (Anthropic, Oct 2026)
+              {profile.heroBadgeText ||
+                "Claude Certified Associate (Anthropic, Oct 2026)"}
             </span>
           </div>
 
