@@ -4,15 +4,19 @@
 
 **Interactive Next.js 16 Portfolio with Motion Choreography, AI/Agentic Showcase & Netlify Blobs Admin CMS**
 
+🚀 **Deployed Live:** [akashgargdev.netlify.app](https://akashgargdev.netlify.app/)
+
 <p>
+  <a href="https://akashgargdev.netlify.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-akashgargdev.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Site on Netlify" />
+  </a>
   <img src="https://img.shields.io/badge/Next.js-16.5-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.5" />
   <img src="https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/GSAP_%2B_Framer_Motion-Animated-88CE02?style=for-the-badge" alt="GSAP & Framer Motion" />
-  <img src="https://img.shields.io/badge/Netlify-Blobs_CMS-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Netlify Blobs" />
 </p>
 
-[Architecture](#-architecture) • [Sections & Pages](#-sections--pages) • [Tech Stack](#-tech-stack) • [Local Development](#-local-development)
+[Live Site](https://akashgargdev.netlify.app/) • [Architecture](#-architecture) • [Sections & Pages](#-sections--pages) • [Tech Stack](#-tech-stack) • [Local Development](#-local-development)
 
 </div>
 
@@ -32,6 +36,7 @@ flowchart LR
 
 ## ✨ Highlights
 
+- **Deployed on Netlify:** Live in production at [https://akashgargdev.netlify.app/](https://akashgargdev.netlify.app/).
 - **Dynamic CMS Backed by Netlify Blobs:** Profile copy, experience, signature work, projects, and uploaded media are served dynamically via `lib/cms-store.ts` and managed through a protected `/admin` portal (`lib/admin-auth.ts`).
 - **Smooth Motion & Scroll:** Combines **Lenis** smooth scrolling with **GSAP** and **Framer Motion** transitions across lazy-loaded page sections.
 - **SEO Ready:** Includes dynamic `app/sitemap.ts` and `app/robots.ts` metadata routes.
@@ -80,5 +85,5 @@ Open [http://localhost:3000](http://localhost:3000) to preview locally.
 ---
 
 <div align="center">
-<sub>Crafted by <a href="https://github.com/akashgargsdps">Akash Garg</a></sub>
+<sub>Live at <a href="https://akashgargdev.netlify.app/">akashgargdev.netlify.app</a> • Crafted by <a href="https://github.com/akashgargsdps">Akash Garg</a></sub>
 </div>
