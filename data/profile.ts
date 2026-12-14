@@ -160,7 +160,8 @@ export const profile: ProfileData = {
   name: "Akash Garg",
   initials: "AG",
   title: "Senior Java Backend & Integration Developer",
-  heroBadgeText: "Claude Certified Associate (Anthropic, Oct 2026)",
+  heroBadgeText:
+    "Claude Certified Developer & Associate - Foundations (Anthropic, Oct–Nov 2026)",
   taglineStack: [
     "Java",
     "Spring Boot",
@@ -172,41 +173,41 @@ export const profile: ProfileData = {
   oneLiner:
     "Architecting resilient Java microservices, high-throughput Apache Camel integrations, and agentic AI developer workflows.",
   employer: "Tata Consultancy Services",
-  employerRole: "IT Analyst",
-  employerTenure: "2019 – Present",
-  location: "India",
+  employerRole: "IT Analyst (Aug 2024–Present) • System Engineer (Aug 2019–Jul 2024)",
+  employerTenure: "Aug 2019 – Present",
+  location: "New Delhi, India",
   photoPlaceholder: {
     src: "/images/avatar-placeholder.png",
-    alt: "Portrait placeholder for Akash Garg — [ADD PHOTO]",
-    label: "[ADD PHOTO]",
+    alt: "Portrait of Akash Garg",
+    label: "",
   },
   resume: {
     href: "/Akash_Garg_Resume.pdf",
     filename: "Akash_Garg_Resume.pdf",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   contact: {
     email: "akashgargsdps@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/akash-garg-dev",
     linkedinLabel: "linkedin.com/in/akash-garg-dev",
-    githubUrl: undefined, // [ADD LINK] Optional GitHub profile URL
-    formspreeEndpoint: undefined, // [ADD FORMSPREE ENDPOINT] Optional Formspree URL
-    phone: undefined, // Optional hidden contact field; never displayed publicly
+    githubUrl: "https://github.com/akashgargsdps",
+    formspreeEndpoint: undefined,
+    phone: undefined,
     showPhone: false,
   },
   summary:
-    "Senior Java Developer with 7+ years at Tata Consultancy Services in backend development, enterprise integration and microservices, with hands-on Spring Boot and Apache Camel (transformation, routing, messaging, REST). Built 25+ microservices from scratch within a 287+ microservice middleware ecosystem across healthcare, connected-car and logistics domains, with AWS, Azure DevOps, code review, team leadership, mentoring and production support experience. Actively building agentic AI solutions with Claude Code and Model Context Protocol (MCP); Claude Certified Associate (Anthropic, Oct 2026).",
+    "Senior Java Backend & Integration Developer with 7+ years at Tata Consultancy Services in backend development, enterprise integration and microservices, with hands-on Spring Boot and Apache Camel (transformation, routing, messaging, REST). Built 25+ microservices from scratch within a 287+ microservice middleware ecosystem across logistics, connected-car and healthcare domains, with AWS, Azure DevOps, code review, team leadership, mentoring and production support experience. Actively building agentic AI workflows with Claude Code and Model Context Protocol (MCP); Claude Certified Developer & Associate - Foundations (Anthropic, Oct–Nov 2026).",
   aboutStory: [
-    "Over 7+ years as an IT Analyst at Tata Consultancy Services, I have focused on the backbone of enterprise systems: reliable backend services, message-driven middleware, and multi-vendor API orchestration across logistics, connected-car operations, and healthcare.",
-    "My core craft spans designing Spring Boot microservices from scratch and engineering Apache Camel routes that translate XML, JSON, and Canonical Version 2 (CV2) payloads across ActiveMQ, WebSphere MQ (WMQ), and REST boundaries—scaling cleanly inside a 287+ microservice ecosystem.",
-    "Alongside leading a 7–8 developer team, mentoring junior engineers, and supporting AWS and Azure DevOps delivery pipelines, I actively build agentic AI engineering workflows with Claude Code and the Model Context Protocol (MCP), backed by the Claude Certified Associate credential from Anthropic (Oct 2026).",
+    "Over 7+ years at Tata Consultancy Services (System Engineer Aug 2019–Jul 2024; IT Analyst Aug 2024–Present), I have focused on the backbone of enterprise systems: reliable backend services, message-driven middleware, and multi-vendor API orchestration across logistics, connected-car operations, and healthcare.",
+    "My core craft spans designing Spring Boot microservices from scratch and engineering Apache Camel routes that translate XML, JSON, and Canonical Data Model (CV2) payloads across ActiveMQ, WebSphere MQ (WMQ), and REST boundaries—scaling cleanly inside a 287+ microservice ecosystem.",
+    "Alongside leading a 7–8 developer team, mentoring junior engineers, and supporting AWS and Azure DevOps delivery pipelines, I actively build agentic AI engineering workflows with Claude Code and the Model Context Protocol (MCP), backed by both Claude Certified Developer - Foundations (Nov 2026) and Claude Certified Associate - Foundations (Oct 2026) from Anthropic.",
   ],
   aboutHighlights: [
     { label: "Domains", value: "Logistics, Connected Car, Healthcare" },
     { label: "Leadership", value: "Led 7–8 Devs · Mentored 4–5 Juniors" },
     {
-      label: "AI Credential",
-      value: "Claude Certified Associate",
+      label: "AI Credentials",
+      value: "Claude Certified Developer & Associate",
       accent: true,
     },
   ],
@@ -216,7 +217,7 @@ export const profile: ProfileData = {
       value: 7,
       suffix: "+",
       label: "Years Experience",
-      detail: "Backend & integration engineering at TCS (2019 – Present)",
+      detail: "Backend & integration engineering at TCS (Aug 2019 – Present)",
     },
     {
       id: "built",
@@ -310,7 +311,7 @@ export const profile: ProfileData = {
           context: "Schema mapping between external vendors, legacy feeds, and modern REST consumers.",
         },
         {
-          name: "Canonical Version 2 (CV2)",
+          name: "Canonical Data Model (CV2)",
           context: "Standardized canonical data models across enterprise middleware services.",
         },
         {
@@ -473,9 +474,9 @@ export const profile: ProfileData = {
     subheadline:
       "Integrating Claude Code, Model Context Protocol (MCP), and structured prompt/context engineering into production Java and middleware delivery.",
     certificationBadge: {
-      title: "Claude Certified Associate",
+      title: "Claude Certified Developer & Associate - Foundations",
       issuer: "Anthropic",
-      date: "Oct 2026",
+      date: "Oct–Nov 2026",
     },
     pillars: [
       {
@@ -512,16 +513,16 @@ export const profile: ProfileData = {
       projectTitle: "Enterprise Middleware & Vendor Integration Platform",
       role: "Senior Java Developer",
       period: "2023 – Present",
-      employer: "Tata Consultancy Services (IT Analyst)",
+      employer: "Tata Consultancy Services (IT Analyst, Aug 2024–Present)",
       summary:
         "Leading application development, system design reviews, and high-throughput Apache Camel integrations across a 287+ microservice enterprise middleware ecosystem.",
       highlights: [
         "Led a team of 7–8 developers on application development and system design, including design reviews.",
         "Developed 25+ Java/Spring Boot microservices from scratch within a 287+ microservice enterprise middleware platform, integrating legacy systems, vendors and internal applications.",
-        "Designed Apache Camel integrations using XML/JSON/CV2 transformation, routing, Split/Aggregate, Multicast, ActiveMQ, WebSphere MQ and REST APIs, including aggregation from three external vendors.",
+        "Designed Apache Camel integrations using XML/JSON/Canonical Data Model (CV2) transformation, routing, Split/Aggregate, Multicast, ActiveMQ, WebSphere MQ and REST APIs, including aggregation from three external vendors.",
         "Optimized vendor-aggregation routes using parallel Multicast and request aggregation, reducing average API response time by 35% (800 ms to 520 ms) while supporting 200K+ requests per day.",
         "Leveraged Claude and its integrated tools (Claude Code, MCP) in day-to-day development: code generation, debugging, test writing and documentation, improving team efficiency by ~25%.",
-        "Performed code reviews; supported CI/CD (Jenkins, Azure Pipelines/Azure DevOps), production troubleshooting and integration delivery.",
+        "Enforced code reviews and CI/CD pipelines (Jenkins, Azure Pipelines/Azure DevOps), driving production troubleshooting and integration delivery.",
       ],
       stack: [
         "Java",
@@ -542,14 +543,13 @@ export const profile: ProfileData = {
       projectTitle: "Connected Car Operations & CCS Dashboard",
       role: "Java Developer",
       period: "2021 – 2023",
-      employer: "Tata Consultancy Services (IT Analyst)",
+      employer: "Tata Consultancy Services (System Engineer, Aug 2019–Jul 2024)",
       summary:
         "Built Java microservices and REST APIs powering internal Connected Car Station workflows, telemetry automation, and junior developer mentoring.",
       highlights: [
         "Developed Java microservices and REST APIs for an internal Connected Car Station platform covering geo-tagging, vehicle lock/unlock, billing, fuel and odometer operations.",
         "Integrated geotagging and operational metrics into the Connected Car Dashboard, automating billing and station workflows and reducing manual interventions by ~50% (from 10 to 5).",
-        "Mentored 4–5 junior developers on Java, Spring Boot, microservices, integration patterns and troubleshooting.",
-        "Contributed to feature development, defect resolution, testing, deployment and production support in an Agile environment.",
+        "Mentored 4–5 junior developers on Java, Spring Boot, microservices, integration patterns and production troubleshooting in an Agile environment.",
       ],
       stack: [
         "Java",
@@ -567,7 +567,7 @@ export const profile: ProfileData = {
       projectTitle: "Healthcare Middleware & Medical Records Platform",
       role: "Java Developer",
       period: "2019 – 2021",
-      employer: "Tata Consultancy Services (IT Analyst)",
+      employer: "Tata Consultancy Services (System Engineer, Aug 2019–Jul 2024)",
       summary:
         "Engineered healthcare middleware REST APIs with PostgreSQL persistence and automated OCR-based medical document extraction using Tess4J.",
       highlights: [
@@ -620,41 +620,39 @@ export const profile: ProfileData = {
   ],
   certifications: [
     {
-      id: "claude-certified-associate",
-      title: "Claude Certified Associate",
+      id: "claude-certified-developer-foundations",
+      title: "Claude Certified Developer - Foundations",
+      issuer: "Anthropic",
+      date: "Nov 2026",
+      featured: true,
+      credentialUrl:
+        "https://www.credly.com/badges/0b6afd92-2b5e-445f-83ad-c29451fd0aaf/linked_in_profile",
+    },
+    {
+      id: "claude-certified-associate-foundations",
+      title: "Claude Certified Associate - Foundations",
       issuer: "Anthropic",
       date: "Oct 2026",
       featured: true,
-      credentialUrl: undefined, // [ADD LINK] Optional credential verification URL
-    },
-    {
-      id: "linkedin-fullstack",
-      title: "Certified Full Stack Developer",
-      issuer: "LinkedIn Learning",
-      credentialUrl: undefined, // [ADD LINK]
-    },
-    {
-      id: "udemy-web-dev",
-      title: "Certified 2023 Web Developer Bootcamp",
-      issuer: "Udemy",
-      credentialUrl: undefined, // [ADD LINK]
+      credentialUrl:
+        "https://www.credly.com/badges/c9254d9e-a20b-48bb-bb0e-27c9bcf8f087/linked_in_profile",
     },
   ],
   education: {
-    degree: "B.Tech (Computer Science & Engineering)",
+    degree: "Bachelor of Technology (B.Tech), Computer Science & Engineering",
     institution: "Guru Gobind Singh Indraprastha University, Delhi",
     year: "2019",
   },
   educations: [
     {
       id: "btech-ggsipu",
-      degree: "B.Tech (Computer Science & Engineering)",
+      degree: "Bachelor of Technology (B.Tech), Computer Science & Engineering",
       institution: "Guru Gobind Singh Indraprastha University, Delhi",
       year: "2019",
     },
   ],
   signatureWork: {
-    eyebrow: "04 // SIGNATURE ARCHITECTURE",
+    eyebrow: "03 // SIGNATURE ARCHITECTURE",
     title: "Parallel Vendor-Aggregation Route Optimization",
     subtitle:
       "Generalized non-confidential view of an enterprise Apache Camel integration pattern aggregating three external vendors under high daily volume.",
@@ -677,28 +675,28 @@ export const profile: ProfileData = {
       eyebrow: "02 // EXPERIENCE",
       title: "Enterprise Delivery Timeline",
       description:
-        "7+ years at Tata Consultancy Services (IT Analyst, 2019 – Present) delivering mission-critical backend platforms.",
+        "7+ years at Tata Consultancy Services (System Engineer Aug 2019–Jul 2024; IT Analyst Aug 2024–Present) delivering mission-critical backend platforms.",
     },
     projects: {
-      eyebrow: "05 // PROJECTS & CASE STUDIES",
-      title: "Selected Systems & Generalized Case Studies",
+      eyebrow: "04 // PROJECTS & CASE STUDIES",
+      title: "Enterprise Case Studies & Open-Source Projects",
       description:
-        "Enterprise case studies omit confidential system names and secrets. Personal/AI slots are clearly marked for your upcoming repositories.",
+        "Generalized enterprise integration case studies alongside live public repositories in MCP tooling, NLP sentiment analysis, and full-stack web apps.",
     },
     skills: {
-      eyebrow: "06 // TECHNICAL MATRIX",
+      eyebrow: "05 // TECHNICAL MATRIX",
       title: "Skills & Architecture Stack",
       description:
         "Select or hover any capability chip to inspect how it is applied across enterprise middleware and agentic workflows.",
     },
     credentials: {
-      eyebrow: "08 // AWARDS, CERTIFICATIONS & EDUCATION",
+      eyebrow: "07 // AWARDS, CERTIFICATIONS & EDUCATION",
       title: "Recognition & Academic Foundation",
       description:
-        "Consistent delivery honors across Tata Consultancy Services alongside Anthropic and full-stack certifications.",
+        "Consistent delivery honors across Tata Consultancy Services alongside Anthropic developer and associate certifications.",
     },
     contact: {
-      eyebrow: "09 // CONTACT",
+      eyebrow: "08 // CONTACT",
       title: "Initiate a Conversation",
       description:
         "Reach out for senior Java backend engineering, enterprise integration architecture, or agentic AI collaboration.",
@@ -706,7 +704,7 @@ export const profile: ProfileData = {
   },
   contactSection: {
     directChannelsBody:
-      "Prefer direct outreach? Send an email or connect on LinkedIn.",
+      "Prefer direct outreach? Send an email or connect on LinkedIn or GitHub.",
     footerNote: "Enterprise case studies are generalized and non-confidential.",
   },
 };

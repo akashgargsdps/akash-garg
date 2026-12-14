@@ -80,7 +80,7 @@ export const projects: ProjectItem[] = [
         "Within a 287+ microservice middleware platform bridging legacy cores, internal applications, and external logistics vendors, multi-vendor aggregation routes experienced an 800 ms average API response time under 200K+ daily requests due to sequential external calls and payload translation overhead.",
       approach: [
         "Built 25+ Java and Spring Boot microservices from scratch while leading a 7–8 developer team through design and code reviews.",
-        "Engineered Apache Camel routes leveraging XML, JSON, and Canonical Version 2 (CV2) transformations across REST, ActiveMQ, and WebSphere MQ (WMQ) channels.",
+        "Engineered Apache Camel routes leveraging XML, JSON, and Canonical Data Model (CV2) transformations across REST, ActiveMQ, and WebSphere MQ (WMQ) channels.",
         "Refactored sequential multi-vendor orchestration into parallel Multicast with Split/Aggregate correlation to dispatch all three external vendor calls concurrently.",
         "Adopted Claude Code and Model Context Protocol (MCP) tools in daily workflows for code generation, debugging, JUnit test authoring, and documentation, improving team efficiency by ~25%.",
       ],
@@ -259,176 +259,198 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    slug: "placeholder-agentic-mcp-assistant",
-    title: "[ADD PROJECT] Agentic MCP Developer Toolkit",
+    slug: "project-showcase-mcp",
+    title: "Project Showcase MCP",
     oneLineSummary:
-      "Placeholder slot for a personal or open-source Claude Code + Model Context Protocol (MCP) engineering project.",
-    role: "Author / Architect — [ADD ROLE DETAILS]",
-    period: "[ADD YEAR]",
-    domain: "Personal AI & Agentic Project [ADD PROJECT]",
-    categories: ["AI & Agentic", "Microservices"],
+      "TypeScript MCP server that indexes GitHub repositories, detects stacks, captures Playwright screenshots, and exports verified portfolio JSON.",
+    role: "Author & Maintainer",
+    period: "2026",
+    domain: "Open-Source Developer Tooling & MCP",
+    categories: ["AI & Agentic", "Integration"],
     tech: [
-      "Claude Code",
-      "Model Context Protocol (MCP)",
-      "Python",
-      "Java",
-      "Prompt Caching",
+      "TypeScript",
+      "MCP SDK",
+      "Octokit",
+      "Playwright",
+      "Express",
+      "Zod",
+      "Vitest",
     ],
-    keyOutcome: "[ADD OUTCOME METRIC OR DEMO SUMMARY]",
+    keyOutcome:
+      "6 MCP tools, Playwright desktop/mobile capture & cached LLM verification",
     coverImage: "/images/project-placeholder-ai.png",
     coverAlt:
-      "Placeholder abstract diagram for an Agentic AI and MCP project — [ADD SCREENSHOT]",
-    isPlaceholder: true,
-    placeholderLabel: "[ADD PROJECT]",
-    liveUrl: undefined, // [ADD LINK] Live Demo URL
-    githubUrl: undefined, // [ADD LINK] GitHub Repository URL
+      "Architecture diagram for Project Showcase MCP connecting GitHub API, Playwright capture, and portfolio export",
+    liveUrl: undefined,
+    githubUrl: "https://github.com/akashgargsdps/project-showcase-mcp",
     hasCaseStudy: true,
     caseStudy: {
-      confidentialityNotice:
-        "Placeholder entry: replace this text, links, and diagram with your personal Claude Code / MCP project details in /data/projects.ts.",
       problem:
-        "[ADD PROBLEM STATEMENT] Describe the developer productivity or agentic orchestration problem this personal project solves.",
+        "Keeping developer portfolios accurate across live deployments, tech stacks, and screenshots requires repetitive manual updates and risks stale or inaccurate project claims.",
       approach: [
-        "[ADD APPROACH STEP 1] e.g., Custom MCP server exposing repository or service tools.",
-        "[ADD APPROACH STEP 2] e.g., Sub-agent verification loop with prompt caching.",
+        "Built a Model Context Protocol (MCP) server in TypeScript exposing 6 tools, 1 resource, and 1 prompt over Octokit GitHub indexing.",
+        "Automated desktop (1280×800) and mobile (390×844) screenshot capture via Playwright with GitHub Releases asset hosting.",
+        "Added Zod schema validation, SSRF/private-URL guards, optional prompt-cached verification, and an Express GitHub webhook receiver.",
       ],
       architectureSummary:
-        "[ADD ARCHITECTURE SUMMARY] Replace with your actual MCP tool flow and agentic loop topology.",
+        "GitHub repository metadata flows through Octokit enrichment and .showcase.json overrides, passes optional cached LLM verification and Playwright visual capture, and exports structured portfolio JSON.",
       architectureNodes: [
         {
-          id: "mcp-client",
-          label: "Claude Code / Client",
-          sublabel: "[ADD DETAILS]",
+          id: "github-octokit",
+          label: "GitHub API (Octokit)",
+          sublabel: "Repos, Languages & READMEs",
           kind: "ingress",
         },
         {
           id: "mcp-server",
-          label: "MCP Tool Server",
-          sublabel: "[ADD TOOLS]",
+          label: "MCP Server (6 Tools)",
+          sublabel: "Zod Validation + Stack Detection",
           kind: "router",
         },
         {
-          id: "subagent",
-          label: "Agentic Loop",
-          sublabel: "[ADD VERIFICATION]",
+          id: "playwright-capture",
+          label: "Playwright Capture",
+          sublabel: "Desktop & Mobile Screenshots",
           kind: "service",
         },
-      ],
-      results: [
-        "[ADD RESULT 1] Replace with measurable outcome or benchmark.",
-        "[ADD LINK] Add GitHub and Live Demo URLs in /data/projects.ts.",
-      ],
-    },
-  },
-  {
-    slug: "placeholder-camel-event-router",
-    title: "[ADD PROJECT] Event-Driven Camel Integration Lab",
-    oneLineSummary:
-      "Placeholder slot for a personal Spring Boot + Apache Camel + ActiveMQ/Kafka reference implementation.",
-    role: "Creator — [ADD ROLE DETAILS]",
-    period: "[ADD YEAR]",
-    domain: "Personal Backend Reference [ADD PROJECT]",
-    categories: ["Integration", "Microservices"],
-    tech: ["Java", "Spring Boot", "Apache Camel", "ActiveMQ", "Docker"],
-    keyOutcome: "[ADD OUTCOME OR BENCHMARK]",
-    coverImage: "/images/project-placeholder-integration.png",
-    coverAlt:
-      "Placeholder abstract diagram for a personal Apache Camel integration project — [ADD SCREENSHOT]",
-    isPlaceholder: true,
-    placeholderLabel: "[ADD PROJECT]",
-    liveUrl: undefined, // [ADD LINK]
-    githubUrl: undefined, // [ADD LINK]
-    hasCaseStudy: true,
-    caseStudy: {
-      confidentialityNotice:
-        "Placeholder entry: fill in your own personal integration repository and architecture details in /data/projects.ts.",
-      problem:
-        "[ADD PROBLEM STATEMENT] Reference implementation demonstrating enterprise integration patterns cleanly without proprietary code.",
-      approach: [
-        "[ADD APPROACH STEP 1] Define Camel EIP routes (Split, Aggregate, Multicast, Dead Letter Channel).",
-        "[ADD APPROACH STEP 2] Add JUnit / CamelTestSupport automated route tests.",
-      ],
-      architectureSummary:
-        "[ADD ARCHITECTURE SUMMARY] Replace with your public reference topology.",
-      architectureNodes: [
         {
-          id: "rest-in",
-          label: "REST / MQ Producer",
-          sublabel: "[ADD DETAILS]",
-          kind: "ingress",
-        },
-        {
-          id: "eip-route",
-          label: "Camel EIP Pipeline",
-          sublabel: "[ADD PATTERNS]",
-          kind: "router",
-        },
-        {
-          id: "broker",
-          label: "Message Broker",
-          sublabel: "ActiveMQ / Docker",
+          id: "portfolio-export",
+          label: "Verified JSON Export",
+          sublabel: "CLI + Express Webhook Sync",
           kind: "storage",
         },
       ],
       results: [
-        "[ADD RESULT 1] Add throughput, test coverage, or pattern showcase details.",
-        "[ADD LINK] Add GitHub URL in /data/projects.ts.",
+        "Automated end-to-end GitHub-to-portfolio metadata and screenshot synchronization.",
+        "Implemented SSRF protections, path traversal guards, and Vitest test coverage.",
       ],
     },
   },
   {
-    slug: "placeholder-aws-telemetry-pipeline",
-    title: "[ADD PROJECT] AWS Glue & CloudWatch Pipeline",
+    slug: "voxrate-product-review-system",
+    title: "VoxRate AI — Voice & Text Review System",
     oneLineSummary:
-      "Placeholder slot for a personal cloud data ingestion and observability project using S3, Glue, and CloudWatch.",
-    role: "Creator — [ADD ROLE DETAILS]",
-    period: "[ADD YEAR]",
-    domain: "Personal Cloud & Data Project [ADD PROJECT]",
-    categories: ["Cloud & Data"],
-    tech: ["Python", "Amazon S3", "AWS Glue", "Amazon CloudWatch", "PostgreSQL"],
-    keyOutcome: "[ADD OUTCOME METRIC]",
+      "Flask and VADER sentiment analyzer with browser Web Audio WAV recording that converts voice or text reviews into automatic 5-star product ratings.",
+    role: "Creator & Full-Stack Developer",
+    period: "2017–18 (Modernized 2026)",
+    domain: "NLP Sentiment Analysis & Web Audio",
+    categories: ["AI & Agentic", "Cloud & Data"],
+    tech: [
+      "Python",
+      "Flask",
+      "VADER Sentiment",
+      "Web Audio API",
+      "SpeechRecognition",
+      "Docker",
+      "Vercel",
+    ],
+    keyOutcome:
+      "Live voice/text 5-star product rating engine deployed on Vercel",
     coverImage: "/images/project-placeholder-cloud.png",
     coverAlt:
-      "Placeholder abstract diagram for an AWS S3 and Glue telemetry pipeline — [ADD SCREENSHOT]",
-    isPlaceholder: true,
-    placeholderLabel: "[ADD PROJECT]",
-    liveUrl: undefined, // [ADD LINK]
-    githubUrl: undefined, // [ADD LINK]
+      "Architecture diagram for VoxRate AI voice and text sentiment rating pipeline",
+    liveUrl: "https://voxrate-review-system.vercel.app/",
+    githubUrl: "https://github.com/akashgargsdps/voxrate-product-review-system",
     hasCaseStudy: true,
     caseStudy: {
-      confidentialityNotice:
-        "Placeholder entry: populate with your cloud/data project details and GitHub link in /data/projects.ts.",
       problem:
-        "[ADD PROBLEM STATEMENT] Describe the ingestion, ETL, or observability challenge.",
+        "Modernized a 2017–18 college speech sentiment analyzer into an accessible web application where users can submit spoken or written product reviews and immediately see structured 5-star ratings.",
       approach: [
-        "[ADD APPROACH STEP 1] Stage raw events in Amazon S3 and transform with AWS Glue.",
-        "[ADD APPROACH STEP 2] Monitor pipeline health and latency alarms in Amazon CloudWatch.",
+        "Built a browser-side WAV recorder using the Web Audio API with live waveform visualization, 8-second capture limits, and silence auto-stop.",
+        "Processed transcribed audio and text reviews via Flask REST endpoints using VADER compound sentiment polarity mapped to a 1.0–5.0 star scale.",
+        "Packaged with Gunicorn, Docker, unit tests, and serverless deployment on Vercel.",
       ],
       architectureSummary:
-        "[ADD ARCHITECTURE SUMMARY] Replace with your AWS pipeline flow.",
+        "Browser Web Audio or text input posts to Flask API routes, passes through SpeechRecognition and VADER sentiment scoring, maps polarity to a 5-star rating, and aggregates per-product review feeds.",
       architectureNodes: [
         {
-          id: "s3",
-          label: "Amazon S3",
-          sublabel: "[ADD SOURCE]",
+          id: "web-audio",
+          label: "Browser UI & Web Audio",
+          sublabel: "WAV Recorder + Text Input",
           kind: "ingress",
         },
         {
-          id: "glue",
-          label: "AWS Glue ETL",
-          sublabel: "[ADD TRANSFORMS]",
+          id: "flask-api",
+          label: "Flask REST API",
+          sublabel: "SpeechRecognition + VADER",
           kind: "router",
         },
         {
-          id: "cw",
-          label: "Amazon CloudWatch",
-          sublabel: "[ADD METRICS]",
+          id: "star-mapper",
+          label: "5-Star Rating Engine",
+          sublabel: "Polarity → 1.0–5.0 Scale",
+          kind: "service",
+        },
+        {
+          id: "review-feed",
+          label: "Aggregated Review Feed",
+          sublabel: "Per-Product Ratings",
           kind: "storage",
         },
       ],
       results: [
-        "[ADD RESULT 1] Replace with real metrics once published.",
-        "[ADD LINK] Add GitHub or demo URL in /data/projects.ts.",
+        "Deployed live production app on Vercel supporting both voice and text reviews.",
+        "Added automated unit tests and container-ready configuration via Dockerfile.",
+      ],
+    },
+  },
+  {
+    slug: "anika-academy",
+    title: "Anika Academy — Coaching Platform",
+    oneLineSummary:
+      "Full-stack educational institute web application featuring an animated React 19 frontend and an Express + Nodemailer inquiry API.",
+    role: "Full-Stack Developer",
+    period: "2025",
+    domain: "Education Web Application",
+    categories: ["Integration", "Cloud & Data"],
+    tech: [
+      "React 19",
+      "Framer Motion",
+      "React Router",
+      "Express",
+      "Nodemailer",
+      "Netlify",
+    ],
+    keyOutcome: "Live Netlify deployment with animated course tracks & SMTP inquiry API",
+    coverImage: "/images/project-placeholder-integration.png",
+    coverAlt:
+      "Architecture diagram for Anika Academy React frontend and Express inquiry API",
+    liveUrl: "https://anikaacademy.netlify.app/",
+    githubUrl: "https://github.com/akashgargsdps/AnikaAcademy",
+    hasCaseStudy: true,
+    caseStudy: {
+      problem:
+        "Built a fast, mobile-friendly web presence for an educational coaching institute to showcase academic tracks and route parent/student inquiries reliably.",
+      approach: [
+        "Developed an animated React 19 + Framer Motion frontend covering Hero, About, Course Tracks, Testimonials, and Contact sections.",
+        "Implemented a dedicated Express backend handling POST /send-email requests via Nodemailer SMTP transport.",
+        "Configured SEO metadata (react-helmet), analytics, and continuous Netlify hosting.",
+      ],
+      architectureSummary:
+        "Students and parents browse course sections in the React 19 frontend and submit inquiry forms via Axios to the Express backend, which dispatches formatted emails over SMTP.",
+      architectureNodes: [
+        {
+          id: "react-ui",
+          label: "React 19 Frontend",
+          sublabel: "Framer Motion + Course Tracks",
+          kind: "ingress",
+        },
+        {
+          id: "express-api",
+          label: "Express API",
+          sublabel: "POST /send-email",
+          kind: "router",
+        },
+        {
+          id: "nodemailer",
+          label: "Nodemailer Transport",
+          sublabel: "SMTP Inquiry Delivery",
+          kind: "storage",
+        },
+      ],
+      results: [
+        "Deployed live frontend on Netlify for student and parent outreach.",
+        "Decoupled React UI and Express + Nodemailer API for clean maintenance.",
       ],
     },
   },

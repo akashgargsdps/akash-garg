@@ -34,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://akashgarg.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://akashgargdev.netlify.app";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioData();
@@ -113,6 +113,10 @@ export default async function RootLayout({
 }>) {
   const { profile } = await getPortfolioData();
 
+  const sameAs = [profile.contact.linkedinUrl, profile.contact.githubUrl].filter(
+    (u): u is string => Boolean(u)
+  );
+
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -121,7 +125,7 @@ export default async function RootLayout({
     description: profile.summary,
     email: `mailto:${profile.contact.email}`,
     url: siteUrl,
-    sameAs: [profile.contact.linkedinUrl],
+    sameAs,
     worksFor: {
       "@type": "Organization",
       name: profile.employer,

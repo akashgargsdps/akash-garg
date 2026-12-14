@@ -19,12 +19,12 @@ export function AiAgenticSection({ profile = defaultProfile }: { profile?: Profi
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="07 // AI & AGENTIC SYSTEMS"
+            eyebrow="06 // AI & AGENTIC SYSTEMS"
             title={profile.aiShowcase.headline}
             description={profile.aiShowcase.subheadline}
           />
 
-          {/* Claude Certified Associate Credential Card */}
+          {/* Anthropic Credential Card */}
           <div className="mb-10 flex items-center gap-4 rounded-2xl border border-[var(--accent)]/60 bg-[var(--bg-surface)] px-5 py-4 shadow-[var(--shadow-glow)] lg:mb-14">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <Award className="h-6 w-6" aria-hidden="true" />

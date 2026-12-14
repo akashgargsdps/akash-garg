@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, Lock, Mail } from "lucide-react";
-import { LinkedInIcon } from "@/components/ui/BrandIcons";
+import { ArrowUp, Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 
 const footerLinks = [
@@ -38,7 +38,7 @@ export function Footer({ profile = defaultProfile }: { profile?: ProfileData }) 
               {profile.contactSection?.footerNote ??
                 "Enterprise case studies are generalized and non-confidential."}
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={`mailto:${profile.contact.email}`}
                 aria-label={`Email ${profile.name}`}
@@ -57,6 +57,18 @@ export function Footer({ profile = defaultProfile }: { profile?: ProfileData }) 
                 <LinkedInIcon className="h-3.5 w-3.5" />
                 LinkedIn
               </a>
+              {profile.contact.githubUrl ? (
+                <a
+                  href={profile.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  GitHub
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -93,18 +105,11 @@ export function Footer({ profile = defaultProfile }: { profile?: ProfileData }) 
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-hairline)] pt-6 font-mono text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {profile.name}. Built with Next.js,
             TypeScript & Tailwind CSS.
           </p>
           <div className="flex items-center gap-4">
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
-            >
-              <Lock className="h-3 w-3" aria-hidden="true" />
-              Admin
-            </Link>
             <span>SYS.STATUS: OPERATIONAL // WCAG AA</span>
           </div>
         </div>

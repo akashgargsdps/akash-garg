@@ -9,6 +9,9 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
       ? profile.educations
       : [{ id: "primary-edu", ...profile.education }];
 
+  const certColsClass =
+    profile.certifications.length <= 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
+
   return (
     <section
       id="credentials"
@@ -18,7 +21,7 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
         <SectionHeader
           eyebrow={
             profile.sectionHeaders?.credentials.eyebrow ??
-            "08 // AWARDS, CERTIFICATIONS & EDUCATION"
+            "07 // AWARDS, CERTIFICATIONS & EDUCATION"
           }
           title={
             profile.sectionHeaders?.credentials.title ??
@@ -26,7 +29,7 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
           }
           description={
             profile.sectionHeaders?.credentials.description ??
-            "Consistent delivery honors across Tata Consultancy Services alongside Anthropic and full-stack certifications."
+            "Consistent delivery honors across Tata Consultancy Services alongside Anthropic certifications."
           }
         />
 
@@ -73,7 +76,7 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
               />
               Certifications
             </h3>
-            <div className="grid gap-3.5 sm:grid-cols-3">
+            <div className={`grid gap-3.5 ${certColsClass}`}>
               {profile.certifications.map((cert) => (
                 <div
                   key={cert.id}
@@ -104,9 +107,7 @@ export function CredentialsSection({ profile = defaultProfile }: { profile?: Pro
                       >
                         Verify
                       </a>
-                    ) : (
-                      <span className="text-[var(--ink-muted)]">[ADD LINK]</span>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               ))}

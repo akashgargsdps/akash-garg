@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Mail, Send } from "lucide-react";
-import { LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { profile as defaultProfile, type ProfileData } from "@/data/profile";
 import { MagneticWrap, SectionHeader } from "@/components/ui/BlueprintChrome";
 
@@ -68,7 +68,7 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={
-            profile.sectionHeaders?.contact.eyebrow ?? "09 // CONTACT"
+            profile.sectionHeaders?.contact.eyebrow ?? "08 // CONTACT"
           }
           title={
             profile.sectionHeaders?.contact.title ?? "Initiate a Conversation"
@@ -88,7 +88,7 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {profile.contactSection?.directChannelsBody ??
-                  "Prefer direct outreach? Send an email or connect on LinkedIn."}
+                  "Prefer direct outreach? Send an email or connect on LinkedIn or GitHub."}
               </p>
 
               <div className="mt-5 space-y-3">
@@ -147,6 +147,20 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
                       LinkedIn
                     </a>
                   </MagneticWrap>
+
+                  {profile.contact.githubUrl ? (
+                    <MagneticWrap>
+                      <a
+                        href={profile.contact.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <GitHubIcon className="h-4 w-4" />
+                        GitHub
+                      </a>
+                    </MagneticWrap>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -232,7 +246,7 @@ export function ContactSection({ profile = defaultProfile }: { profile?: Profile
                     ? "Draft ready in your email client."
                     : status === "error"
                     ? "Submission failed — use direct email button."
-                    : "Opens mail client (or Formspree if configured)."}
+                    : "Send a message directly via your email client."}
                 </span>
               </div>
             </form>
