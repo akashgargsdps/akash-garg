@@ -259,6 +259,75 @@ export const projects: ProjectItem[] = [
     },
   },
   {
+    slug: "vault-zero-knowledge-mobile-vault",
+    title: "Vault — Zero-Knowledge Password & File Vault",
+    oneLineSummary:
+      "Local-first React Native & Expo mobile vault securing credentials and chunked files on-device with Argon2id, XChaCha20-Poly1305 AEAD, SQLCipher, and serverless Google Drive appDataFolder sync.",
+    role: "Creator & Mobile Security Architect",
+    period: "2026",
+    domain: "Zero-Knowledge Mobile Security (Android & iOS)",
+    categories: ["Cloud & Data", "Integration"],
+    tech: [
+      "React Native",
+      "Expo (SDK 58)",
+      "TypeScript",
+      "libsodium (Argon2id / XChaCha20-Poly1305)",
+      "SQLCipher",
+      "React Native Skia",
+      "Google Drive API",
+    ],
+    keyOutcome:
+      "Serverless zero-knowledge mobile vault with EAS APK/AAB releases & Drive sync",
+    coverImage: "/images/project-vault-architecture.jpg",
+    coverAlt:
+      "Blueprint architecture diagram for Vault showing Argon2id KEK wrapping, XChaCha20-Poly1305 AEAD, SQLCipher DB, and Google Drive appDataFolder sync",
+    liveUrl: "https://akashgargsdps.github.io/Vault/",
+    githubUrl: "https://github.com/akashgargsdps/Vault",
+    hasCaseStudy: true,
+    caseStudy: {
+      problem:
+        "Users storing sensitive passwords, cards, notes, and private documents often have to trust proprietary cloud servers or accept opaque database storage where plaintexts or encryption keys could be exposed in a server breach.",
+      approach: [
+        "Engineered a client-side zero-knowledge key hierarchy: Master Password plus a random 16-byte salt derives a 256-bit Key Encryption Key (KEK) via Argon2id (64 MiB, 3 iterations) that wraps a random Data Encryption Key (DEK).",
+        "Encrypted every vault entry with XChaCha20-Poly1305 bound to item-versioned AAD (item:<id>:v<version>), and streamed attachments in 4 MiB chunks into opaque <fileId>.venc blobs with FINAL chunk authentication.",
+        "Stored encrypted local state in SQLCipher keyed by a BLAKE2b subkey derived from the unlocked DEK, paired with Keychain/Keystore biometric gating (BIOMETRY_CURRENT_SET) and persistent brute-force lockout.",
+        "Added server-less cross-device sync via Google Drive hidden drive.appdata using changes.list delta caching, headRevisionId optimistic locking, key-mismatch restore/replace recovery, and offline .vault backups alongside 3D Skia & Reanimated security visuals.",
+      ],
+      architectureSummary:
+        "Master Password passes through Argon2id to unwrap the DEK in device memory, unlocking SQLCipher local storage and XChaCha20-Poly1305 record/file encryption before deltas optionally sync as opaque ciphertexts to Google Drive appDataFolder.",
+      architectureNodes: [
+        {
+          id: "argon2-kek",
+          label: "Argon2id & Hardware Lock",
+          sublabel: "Salt + 64 MiB KDF → Keychain DEK",
+          kind: "ingress",
+        },
+        {
+          id: "xchacha-aead",
+          label: "XChaCha20-Poly1305 AEAD",
+          sublabel: "Versioned AAD + 4 MiB File Chunks",
+          kind: "router",
+        },
+        {
+          id: "sqlcipher-cache",
+          label: "SQLCipher Local Cache",
+          sublabel: "BLAKE2b Subkey + Biometric Gate",
+          kind: "storage",
+        },
+        {
+          id: "drive-appdata",
+          label: "Drive appDataFolder Sync",
+          sublabel: "Delta Caching + headRevisionId",
+          kind: "vendor",
+        },
+      ],
+      results: [
+        "Shipped production Android .apk (versionCode 5) and Play Store .aab (versionCode 6) via EAS Cloud with verified Jest cryptographic/sync suites, TypeScript strict check, and Expo lint.",
+        "Published full zero-knowledge security specification (SECURITY.md), Google OAuth drive.appdata verification pages, and scannable QR install hub via GitHub Pages.",
+      ],
+    },
+  },
+  {
     slug: "project-showcase-mcp",
     title: "Project Showcase MCP",
     oneLineSummary:

@@ -681,7 +681,7 @@ export const profile: ProfileData = {
       eyebrow: "04 // PROJECTS & CASE STUDIES",
       title: "Enterprise Case Studies & Open-Source Projects",
       description:
-        "Generalized enterprise integration case studies alongside live public repositories in MCP tooling, NLP sentiment analysis, and full-stack web apps.",
+        "Generalized enterprise integration case studies alongside live public repositories in zero-knowledge mobile security, MCP tooling, NLP sentiment analysis, and full-stack web apps.",
     },
     skills: {
       eyebrow: "05 // TECHNICAL MATRIX",
